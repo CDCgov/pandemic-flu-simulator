@@ -309,9 +309,9 @@ The numbers of hospitalizations and deaths are:
 
 $$
   \begin{align*}
-    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t)                        \\
-    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \times \frac{1}{T_H^\mathrm{pre}}                                                            \\
-    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \frac{\mathrm{CFR}_i}{\mathrm{SHR}_i} \times \dot{H}^\mathrm{pre}_i(t) \\
+    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t) \\
+    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \times \frac{1}{T_H^\mathrm{pre}}                                     \\
+    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \mathrm{HFR}_i \times \dot{H}^\mathrm{pre}_i(t) \\
     \dot{D}^\mathrm{cum}_i(t) & = D^\mathrm{pre}_i(t) \times \frac{1}{T_D^\mathrm{pre}}
   \end{align*}
 $$
