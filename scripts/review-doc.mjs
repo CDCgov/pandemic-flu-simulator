@@ -184,6 +184,7 @@ function toMarkdown({ scenario, charts, notes, tables }, { sidebar, model }) {
     `# [${uiText("tabs.charts")} pane] ${uiText("title")}`,
     uiText("intro"),
     ...scenario.map(clean),
+    "[Note to reviewers: To facilitate commentary, these images show vaccination on but otherwise default values.]",
   ];
   let currentGroup;
   for (const { title, file, group } of charts) {
