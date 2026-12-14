@@ -344,7 +344,7 @@ See the base model description above.
 #### Population size
 
 - **Presets:** 330,000,000 (default); 10,000,000; 1,000,000
-- **Range:** ≥ 1
+- **Range:** ≥ 10,000
 - **Description:** The total number of people in the simulation
 
 #### Prior immunity
