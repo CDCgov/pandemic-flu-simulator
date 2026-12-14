@@ -82,12 +82,12 @@ The key dynamical compartments are:
 
 - $\mathrm{SU}_i$: unvaccinated susceptible individuals
 - $\mathrm{EU}_i$: exposed (i.e., latent) individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
-- $\mathrm{IU}_i$: infectious individuals who were not vaccinated, etc.
-- $\mathrm{RU}_i$: removed individuals who were not vaccinated, etc.
-- $\mathrm{SV}_i$: vaccinated susceptible individuals
+- $\mathrm{IU}_i$: infectious individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
+- $\mathrm{RU}_i$: removed individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
+- $\mathrm{SV}_i$: susceptible individuals who were vaccinated and have completed their dose-to-protection delay
 - $\mathrm{EV}_i$: exposed individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
-- $\mathrm{IV}_i$: infectious exposed individuals who were vaccinated, etc.
-- $\mathrm{RV}_i$: removed exposed individuals who were vaccinated, etc.
+- $\mathrm{IV}_i$: infectious individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
+- $\mathrm{RV}_i$: removed individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
 - $\mathrm{S2V}_i$: susceptible individuals who have received 2 vaccine doses and completed their second dose-to-protection delay before exposure
 - $\mathrm{E2V}_i$, $\mathrm{I2V}_i$, $\mathrm{R2V}_i$: as above
 
