@@ -99,21 +99,92 @@ async function readApp(url) {
   }
 }
 
-function toMarkdown({ scenario, charts, notes, tables }) {
-  const blocks = [
-    uiText("intro"),
-    "# About this simulator",
-    uiText("sidebar.intro"),
-  ];
-  // Each sidebar group's heading, then the rest of its text.
-  for (const { heading, ...rest } of Object.values(UI_TEXT.sidebar.groups)) {
-    blocks.push(`## ${heading}`, ...Object.values(rest));
+function splitBeforeHeading(markdown, heading) {
+  const marker = `\n${heading}\n`;
+  const index = markdown.indexOf(marker);
+  if (index === -1) {
+    throw new Error(
+      `docs/model.md has no "${heading}" at the expected position`,
+    );
   }
-  blocks.push(
-    "# Scenario used for charts and tables",
-    ...scenario.map(clean),
-    `# ${uiText("tabs.charts")}`,
+  return [markdown.slice(0, index).trim(), markdown.slice(index + 1).trim()];
+}
+
+function readModelSections() {
+  // Reuse the generated parameter cards, including defaults, ranges,
+  // presets, and references, without changing the standalone model docs.
+  const markdown = readFileSync("docs/model.md", "utf8");
+  const parameterHeading = "## Parameter values";
+  const [model, parameters] = splitBeforeHeading(markdown, parameterHeading);
+  const [, durationAndGroups] = splitBeforeHeading(
+    parameters,
+    "#### Simulation duration (days)",
   );
+  const [duration, populationAndGroups] = splitBeforeHeading(
+    durationAndGroups,
+    "#### Population size",
+  );
+  const [population, viralAndInterventions] = splitBeforeHeading(
+    populationAndGroups,
+    "#### Pandemic severity presets",
+  );
+  const [viral, interventions] = splitBeforeHeading(
+    viralAndInterventions,
+    "### Vaccination",
+  );
+  const [vaccineSetup, vaccineEffectiveness] = splitBeforeHeading(
+    interventions,
+    "#### Vaccine effectiveness against infection",
+  );
+  const [vaccineComponents, otherInterventions] = splitBeforeHeading(
+    vaccineEffectiveness,
+    "### Antiviral treatment",
+  );
+  const contactPresetHeading = "#### Contact pattern presets";
+  const [otherControls, contactPresets] = splitBeforeHeading(
+    otherInterventions,
+    contactPresetHeading,
+  );
+
+  const { ve_symptomatic_label, ve_symptomatic_hint, contact_preset_hint } =
+    UI_TEXT.sidebar.groups.interventions;
+  const sidebar = [
+    "# [Sidebar]",
+    uiText("sidebar.intro"),
+    duration.replace(/^#### /, "## "),
+    `## ${uiText("sidebar.groups.population.heading")}`,
+    uiText("sidebar.groups.population.preset_hint"),
+    population.replace(/^#### /gm, "### "),
+    `## ${uiText("sidebar.groups.viral.heading")}`,
+    uiText("sidebar.groups.viral.preset_hint"),
+    viral.replace(/^#(#{3,4} )/gm, "$1"),
+    `## ${uiText("sidebar.groups.interventions.heading")}`,
+    vaccineSetup,
+    `#### ${ve_symptomatic_label}`,
+    ve_symptomatic_hint,
+    vaccineComponents,
+    otherControls,
+    contactPresetHeading,
+    contact_preset_hint,
+    contactPresets.slice(contactPresetHeading.length).trimStart(),
+  ];
+  return {
+    sidebar,
+    model: [
+      model,
+      parameterHeading,
+      "[Parameter values, listed earlier in this packet for purposes of review, go here.]",
+    ],
+  };
+}
+
+function toMarkdown({ scenario, charts, notes, tables }, { sidebar, model }) {
+  const blocks = [
+    ...sidebar,
+    `# [${uiText("tabs.charts")} pane] ${uiText("title")}`,
+    uiText("intro"),
+    ...scenario.map(clean),
+  ];
   let currentGroup;
   for (const { title, file, group } of charts) {
     if (group && group !== currentGroup) blocks.push(`## ${clean(group)}`);
@@ -124,9 +195,11 @@ function toMarkdown({ scenario, charts, notes, tables }) {
   for (const { title, rows } of tables) {
     blocks.push(`## ${clean(title)}`, markdownTable(rows));
   }
+  blocks.push(...model);
   return blocks.join("\n\n") + "\n";
 }
 
+const modelSections = readModelSections();
 rmSync(OUTPUT_DIR, { recursive: true, force: true });
 mkdirSync(`${OUTPUT_DIR}/figures`, { recursive: true });
 
@@ -134,28 +207,26 @@ const server = await createServer({
   server: { host: "127.0.0.1", port: 0 },
   logLevel: "warn",
 });
-await server.listen();
 let app;
 try {
+  await server.listen();
   app = await readApp(server.resolvedUrls.local[0]);
 } finally {
   await server.close();
 }
 
-writeFileSync(`${OUTPUT_DIR}/review.md`, toMarkdown(app));
+writeFileSync(`${OUTPUT_DIR}/review.md`, toMarkdown(app, modelSections));
 
-const commit = execFileSync("git", ["describe", "--always", "--dirty"])
-  .toString()
-  .trim();
+const commit = execFileSync("git", ["describe", "--always", "--dirty"], {
+  encoding: "utf8",
+}).trim();
 const today = new Date().toISOString().slice(0, 10);
 
-// docs/model.md follows the generated sections as a second input. Extra
-// arguments go to pandoc, e.g. --reference-doc=template.docx
+// Extra arguments customize the DOCX, e.g. --reference-doc=template.docx.
 execFileSync(
   "pandoc",
   [
     `${OUTPUT_DIR}/review.md`,
-    "docs/model.md",
     "--from=gfm+tex_math_dollars",
     `--resource-path=${OUTPUT_DIR}`,
     `--metadata=title:${uiText("title")}`,
