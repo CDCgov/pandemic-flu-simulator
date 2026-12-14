@@ -26,12 +26,13 @@ The model makes the simplifying assumption that hospitalization and death have n
 #### Vaccination
 
 On a certain day, vaccination begins.
-If the vaccine is single-dose, then vaccines are administered at the maximum daily rate until they are exhausted.
+Vaccine doses are allocated in proportion to population size (i.e., each child and each adult have the same probability of receiving a dose).
+If the vaccine is single-dose, then doses are administered at the maximum daily rate until they are exhausted.
 If the vaccine is two-dose, then first doses are administered at a constant rate such that, when both first and second doses are being administered, the total administration rate is at the maximum.
-Vaccines are assumed to be optimally pre-allocated: at the time of the first dose, if that person will receive a second dose, a second dose is ensured available at the appropriate time.
+Doses are assumed to be optimally pre-allocated: at the time of the first dose, if that person will receive a second dose, a second dose is ensured available at the appropriate time.
 No doses are wasted.
 
-After vaccination, there is a delay from dose to protection.
+After vaccination, there is a delay from administration to protection.
 If that person is infected during that delay, they never have any protection from vaccination.
 If they complete that delay before being infected, they have (partial) protection against infection.
 If they are then infected, they have a reduction in the probability that their infection will progress to symptomatic infection.
@@ -212,8 +213,6 @@ All vaccinated compartments are initialized at zero.
 Let $f(t, A, B)$ be the flux from compartment $A$ to $B$ at time $t$.
 
 #### Vaccination
-
-Vaccine doses are allocated in proportion to population size (i.e., each child and each adult have the same probability of receiving a vaccine).
 
 Assume that first dose vaccination begins at some rate, continues at that rate, then stops.
 Second dose vaccinations occur in a similar block, delayed in time.
