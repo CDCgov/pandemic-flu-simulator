@@ -279,7 +279,7 @@ $$
 $$
   \begin{align*}
     f(t, \mathrm{EU}_i, \mathrm{IU}_i) & = \mathrm{EU}_i(t) \times \frac{1}{T_E} \\
-    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \times \frac{1}{T_I} \\
+    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \times \frac{1}{T_I}
   \end{align*}
 $$
 
