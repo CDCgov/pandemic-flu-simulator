@@ -26,12 +26,13 @@ The model makes the simplifying assumption that hospitalization and death have n
 #### Vaccination
 
 On a certain day, vaccination begins.
-If the vaccine is single-dose, then vaccines are administered at the maximum daily rate until they are exhausted.
+Vaccine doses are allocated in proportion to population size (i.e., each child and each adult have the same probability of receiving a dose).
+If the vaccine is single-dose, then doses are administered at the maximum daily rate until they are exhausted.
 If the vaccine is two-dose, then first doses are administered at a constant rate such that, when both first and second doses are being administered, the total administration rate is at the maximum.
-Vaccines are assumed to be optimally pre-allocated: at the time of the first dose, if that person will receive a second dose, a second dose is ensured available at the appropriate time.
+Doses are assumed to be optimally pre-allocated: at the time of the first dose, if that person will receive a second dose, a second dose is ensured to be available at the appropriate time.
 No doses are wasted.
 
-After vaccination, there is a delay from dose to protection.
+After vaccine administration, protection is delayed.
 If that person is infected during that delay, they never have any protection from vaccination.
 If they complete that delay before being infected, they have (partial) protection against infection.
 If they are then infected, they have a reduction in the probability that their infection will progress to symptomatic infection.
@@ -78,20 +79,18 @@ Reducing one rate does not redistribute contacts to other groups.
 
 ### States
 
-The key dynamical compartments are:
+The key dynamical compartments, where $i$ represents age group, are:
 
 - $\mathrm{SU}_i$: unvaccinated susceptible individuals
 - $\mathrm{EU}_i$: exposed (i.e., latent) individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
-- $\mathrm{IU}_i$: infectious individuals who were not vaccinated, etc.
-- $\mathrm{RU}_i$: removed individuals who were not vaccinated, etc.
-- $\mathrm{SV}_i$: vaccinated susceptible individuals
+- $\mathrm{IU}_i$: infectious individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
+- $\mathrm{RU}_i$: removed individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
+- $\mathrm{SV}_i$: susceptible individuals who were vaccinated and have completed their dose-to-protection delay
 - $\mathrm{EV}_i$: exposed individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
-- $\mathrm{IV}_i$: infectious exposed individuals who were vaccinated, etc.
-- $\mathrm{RV}_i$: removed exposed individuals who were vaccinated, etc.
+- $\mathrm{IV}_i$: infectious individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
+- $\mathrm{RV}_i$: removed individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
 - $\mathrm{S2V}_i$: susceptible individuals who have received 2 vaccine doses and completed their second dose-to-protection delay before exposure
-- $\mathrm{E2V}_i$, $\mathrm{I2V}_i$, $\mathrm{R2V}_i$: as above
-
-where $i$ represents age group.
+- $\mathrm{E2V}_i$, $\mathrm{I2V}_i$, $\mathrm{R2V}_i$: as above.
 
 There are other compartments that reflect real epidemiological processes but do not affect transmission:
 
@@ -189,7 +188,7 @@ Note that:
 
 First, reconcile the total population size $N$, initial infections $J$, and number initially immune $\mathrm{RU}_\bullet(0)$.
 The model implementation will, in the case of conflicting user input, prefer immunity to infection.
-(E.g., if $\mathrm{RU}_\bullet(0)/N$ is set to 100%, then there will be zero infections at all times.)
+(E.g., if $\mathrm{RU}_\bullet(0)/N$ is set to 100%, then there will be zero incident infections at all times.)
 
 Second, split the initial infections $J$ across $\mathrm{EU}_\bullet(0)$ and $\mathrm{IU}_\bullet(0)$ according to the average incubation and infectious period durations:
 
@@ -212,8 +211,6 @@ All vaccinated compartments are initialized at zero.
 Let $f(t, A, B)$ be the flux from compartment $A$ to $B$ at time $t$.
 
 #### Vaccination
-
-Vaccine doses are allocated in proportion to population size (i.e., each child and each adult have the same probability of receiving a vaccine).
 
 Assume that first dose vaccination begins at some rate, continues at that rate, then stops.
 Second dose vaccinations occur in a similar block, delayed in time.
@@ -282,7 +279,7 @@ $$
 $$
   \begin{align*}
     f(t, \mathrm{EU}_i, \mathrm{IU}_i) & = \mathrm{EU}_i(t) \times \frac{1}{T_E} \\
-    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \times \frac{1}{T_I} \\
+    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \times \frac{1}{T_I}
   \end{align*}
 $$
 
@@ -309,9 +306,9 @@ The numbers of hospitalizations and deaths are:
 
 $$
   \begin{align*}
-    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t)                        \\
-    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \times \frac{1}{T_H^\mathrm{pre}}                                                            \\
-    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \frac{\mathrm{CFR}_i}{\mathrm{SHR}_i} \times \dot{H}^\mathrm{pre}_i(t) \\
+    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t) \\
+    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \times \frac{1}{T_H^\mathrm{pre}}                                     \\
+    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \mathrm{HFR}_i \times \dot{H}^\mathrm{pre}_i(t) \\
     \dot{D}^\mathrm{cum}_i(t) & = D^\mathrm{pre}_i(t) \times \frac{1}{T_D^\mathrm{pre}}
   \end{align*}
 $$
@@ -345,7 +342,7 @@ See the base model description above.
 #### Population size
 
 - **Presets:** 330,000,000 (default); 10,000,000; 1,000,000
-- **Range:** ≥ 1
+- **Range:** ≥ 10,000
 - **Description:** The total number of people in the simulation
 
 #### Prior immunity
