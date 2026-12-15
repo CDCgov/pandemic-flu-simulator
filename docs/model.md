@@ -79,7 +79,7 @@ Reducing one rate does not redistribute contacts to other groups.
 
 ### States
 
-The key dynamical compartments are:
+The key dynamical compartments, where $i$ represents age group, are:
 
 - $\mathrm{SU}_i$: unvaccinated susceptible individuals
 - $\mathrm{EU}_i$: exposed (i.e., latent) individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
@@ -90,9 +90,7 @@ The key dynamical compartments are:
 - $\mathrm{IV}_i$: infectious individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
 - $\mathrm{RV}_i$: removed individuals who were vaccinated and had completed their dose-to-protection delay at the time of exposure
 - $\mathrm{S2V}_i$: susceptible individuals who have received 2 vaccine doses and completed their second dose-to-protection delay before exposure
-- $\mathrm{E2V}_i$, $\mathrm{I2V}_i$, $\mathrm{R2V}_i$: as above
-
-where $i$ represents age group.
+- $\mathrm{E2V}_i$, $\mathrm{I2V}_i$, $\mathrm{R2V}_i$: as above.
 
 There are other compartments that reflect real epidemiological processes but do not affect transmission:
 
@@ -190,7 +188,7 @@ Note that:
 
 First, reconcile the total population size $N$, initial infections $J$, and number initially immune $\mathrm{RU}_\bullet(0)$.
 The model implementation will, in the case of conflicting user input, prefer immunity to infection.
-(E.g., if $\mathrm{RU}_\bullet(0)/N$ is set to 100%, then there will be zero infections at all times.)
+(E.g., if $\mathrm{RU}_\bullet(0)/N$ is set to 100%, then there will be zero incident infections at all times.)
 
 Second, split the initial infections $J$ across $\mathrm{EU}_\bullet(0)$ and $\mathrm{IU}_\bullet(0)$ according to the average incubation and infectious period durations:
 
