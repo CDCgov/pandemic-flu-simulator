@@ -169,16 +169,19 @@ export function mergeImported(
 // Keys omitted from URL sync: structural/UI-only fields the user never edits.
 const URL_IGNORE: (keyof Parameters)[] = ["n", "population_fraction_labels"];
 
-// Only exposed for a 2-dose vaccine; held at defaults otherwise so a
-// single-dose link doesn't carry inert query params.
-const TWO_DOSE_ONLY = Object.entries(allFields())
-  .filter(([, cfg]) => cfg.show_when_doses_2)
-  .map(([path]) => path as keyof Parameters);
-
 // Pairs sharing a two-handle slider. reka-ui sorts handle values, so an
 // out-of-order pair would swap on first interaction; the second dose is
 // raised to meet the first instead, before it can reach a slider.
 const DOSE_PAIRS = rangePairs() as [keyof Parameters, keyof Parameters][];
+
+// Only exposed for a 2-dose vaccine; held at defaults otherwise so a
+// single-dose link doesn't carry inert query params.
+const TWO_DOSE_ONLY = [
+  ...Object.entries(allFields())
+    .filter(([, cfg]) => cfg.show_when_doses_2)
+    .map(([path]) => path as keyof Parameters),
+  ...DOSE_PAIRS.map(([, upper]) => upper),
+];
 
 export function createParamsStore(): ParamsStore {
   const params = reactive<Parameters>(structuredClone(DEFAULT_PARAMETERS));

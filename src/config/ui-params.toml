@@ -2,6 +2,8 @@
 # Keyed by the flat `Parameters` field names (e.g. `vaccine_ve_s`).
 #
 # Each parameter table's `default` value is the runtime source of frontend defaults.
+# For a shared two-dose slider, `range_with` names the second-dose parameter
+# and `range_upper_default` sets its default; no separate table is needed.
 #
 # Every visible entry MUST declare `section = "<id>"` — this drives both the
 # sidebar grouping and the PDF report's Parameters section. Valid ids:
@@ -66,6 +68,7 @@ section = "scenario"
 label = "Population size"
 tooltip = "The total number of people in the simulation"
 min = 10_000
+max = 400_000_000
 step = 1_000_000
 default = 330_000_000
 type = "integer"
@@ -86,7 +89,7 @@ section = "scenario"
 label = "Initial infections per million population"
 tooltip = "Number of people infected per million population at the start of the simulation"
 min = 0
-max = 1_000_000
+max = 1_000
 step = 0.1
 default = 3
 type = "float"
@@ -101,7 +104,7 @@ citations = [
   { text = "Qualls et al. (2017)", url = "http://dx.doi.org/10.15585/mmwr.rr6601a1" },
 ]
 min = 1.0
-max = 2.0
+max = 2.5
 step = 0.1
 default = 1.3
 type = "float"
@@ -231,7 +234,7 @@ slider = true
 
 [vaccine_administration_rate]
 section = "vaccine"
-label = "Daily administration rate"
+label = "Maximum daily administration rate"
 tooltip = "Maximum number of vaccine doses that can be administered per day"
 citations = [
   { text = "Diesel et al. (2021)", url = "http://dx.doi.org/10.15585/mmwr.mm7025e1" },
@@ -258,7 +261,7 @@ slider = true
 [vaccine_p_get_2_doses]
 section = "vaccine"
 show_when_doses_2 = true
-label = "Fraction of vaccinees who receive 2 doses"
+label = "Proportion of vaccinees who receive 2 doses"
 tooltip = "Of people who receive a first dose, the proportion that also receive a second dose"
 min = 0
 max = 1
@@ -284,18 +287,19 @@ slider = true
 [vaccine_ve_s]
 section = "vaccine"
 label = "Vaccine effectiveness against infection"
+range_label = "Vaccine effectiveness against infection (1st and 2nd dose)"
 tooltip = "Proportional reduction in the probability of becoming infected after vaccine protection develops"
+range_tooltip = "Proportional reduction in the probability of becoming infected after vaccine protection develops. The left handle is the effect after the first dose, the right handle after the second."
 citations = [
   { text = "Grijalva et al. (2024)", url = "https://doi.org/10.1001/jamanetworkopen.2024.46814" },
   { text = "Belongia et al. (2016)", url = "https://doi.org/10.1016/S1473-3099(16)00129-8" },
 ]
 range_with = "vaccine_ve_2s"
-range_label = "Vaccine effectiveness against infection (1st and 2nd dose)"
-range_tooltip = "Proportional reduction in the probability of becoming infected after vaccine protection develops. The left handle is the effect after the first dose, the right handle after the second."
 min = 0.0
 max = 0.75
 step = 0.01
 default = 0.05
+range_upper_default = 0.10
 type = "percent"
 slider = true
 # Named stretches of the slider track. `to` is a band's upper edge, inclusive,
@@ -306,33 +310,22 @@ bands = [
   { label = "High" },
 ]
 
-[vaccine_ve_2s]
-section = "vaccine"
-show_when_doses_2 = true
-label = "Vaccine effectiveness for susceptibility (2nd dose)"
-tooltip = "Proportion of potential infections among the vaccine-protected that are averted, after the second dose"
-min = 0
-max = 0.75
-step = 0.01
-default = 0.10
-type = "percent"
-slider = true
-
 [vaccine_ve_p]
 section = "vaccine"
 label = "Vaccine effectiveness against symptomatic illness given infection"
-tooltip = "Proportional reduction in the probability of developing symptoms, among people who become infected after vaccine protection develops"
+range_label = "Vaccine effectiveness against progression to symptomatic illness (1st and 2nd dose)"
+tooltip = "Proportional reduction in the probability of developing symptoms among people who become infected after vaccine protection develops"
+range_tooltip = "Proportional reduction in the probability of developing symptoms among people who become infected after vaccine protection develops. The left handle is the effect after the first dose, the right handle after the second."
 citations = [
   { text = "CDC (2026)", url = "https://www.cdc.gov/flu-vaccines-work/php/effectiveness-studies/index.html" },
   { text = "Belongia et al. (2016)", url = "https://doi.org/10.1016/S1473-3099(16)00129-8" },
 ]
 range_with = "vaccine_ve_2p"
-range_label = "Vaccine effectiveness against progression to symptomatic illness (1st and 2nd dose)"
-range_tooltip = "Proportional reduction in the probability of developing symptoms among people who become infected after vaccine protection develops. The left handle is the effect after the first dose, the right handle after the second."
 min = 0
 max = 1
 step = 0.01
 default = 0.65
+range_upper_default = 0.75
 type = "percent"
 slider = true
 bands = [
@@ -341,18 +334,6 @@ bands = [
   { label = "High" },
 ]
 
-[vaccine_ve_2p]
-section = "vaccine"
-show_when_doses_2 = true
-label = "Vaccine effectiveness against symptomatic illness given infection (2nd dose)"
-tooltip = "Proportional reduction in the probability of developing symptoms, among people who become infected, after the second dose"
-min = 0
-max = 1
-step = 0.01
-default = 0.75
-type = "percent"
-slider = true
-
 # ---- ANTIVIRALS ------------------------------------------------------------
 
 [antivirals_enabled]
@@ -360,7 +341,7 @@ default = false
 
 [antivirals_fraction_outpatient]
 section = "antivirals"
-label = "Fraction of symptomatic illnesses that receive outpatient antivirals"
+label = "Proportion of symptomatic illnesses that receive outpatient antivirals"
 tooltip = "Proportion of symptomatic illnesses that seek care, are prescribed outpatient antivirals, and adhere to treatment while infectious "
 citations = [
   { text = "Morris et al. (2026)", url = "https://doi.org/10.64898/2026.09.10.26362674" },
@@ -414,7 +395,7 @@ bands = [
 
 [antivirals_fraction_inpatient]
 section = "antivirals"
-label = "Fraction of hospitalized patients that receive inpatient antivirals"
+label = "Proportion of hospitalized patients that receive inpatient antivirals"
 tooltip = "Proportion of hospitalized patients that are prescribed inpatient antivirals, and complete the full treatment course"
 citations = [
   { text = "O'Halloran et al. (2025)", url = "http://dx.doi.org/10.15585/mmwr.mm7434a1" },
@@ -477,12 +458,12 @@ slider = true
 [community_effectiveness]
 section = "community"
 label = "Reduction in absolute contact rate"
-tooltip = "Proportional reduction in the absolute contact rate within or between the indicated age groups, relative to that pair's rate without the intervention. A value of 50% halves that rate; 0% leaves it unchanged; negative reductions increase the rate. Rates are not renormalized to preserve the total. The same proportional change applies in both directions (e.g., child-to-adult and adult-to-child)."
+tooltip = "Proportional reduction in the absolute contact rate within or between the indicated age groups, relative to that pair's rate without the intervention. Rates are not renormalized to preserve the total. The same proportional change applies in both directions (e.g., child-to-adult and adult-to-child)."
 citations = [
   { text = "Phuong et al. (2025)", url = "https://doi.org/10.1186/s12879-025-10917-3" },
   { text = "Zhang et al. (2020)", url = "https://doi.org/10.1126/science.abb8001" },
 ]
-min = -1.0
+min = 0.0
 max = 1.0
 step = 0.1
 default = [0.4, 0.0, 0.0, 0.0]

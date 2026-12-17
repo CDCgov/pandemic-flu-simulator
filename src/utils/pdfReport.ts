@@ -381,7 +381,7 @@ function fmtMatrix(
   return parts.join("; ");
 }
 
-// Every TOML key matches a flat `Parameters` field.
+// Field keys and paired upper-handle keys match flat `Parameters` fields.
 function resolveValue(params: Parameters, path: string): unknown {
   return (params as unknown as Record<string, unknown>)[path];
 }
@@ -415,9 +415,18 @@ function buildParamTables(params: Parameters): TableBlock[] {
     if (section.isEnabled && !section.isEnabled(params)) continue;
     const rows = fieldsInSection(section.id)
       .filter(([, cfg]) => isVisible(cfg, params))
-      .map(([path, cfg]) =>
-        buildRow(path, cfg, resolveValue(params, path), groupLabels),
-      );
+      .map(([path, cfg]): Row => {
+        const value = resolveValue(params, path);
+        if (cfg.range_with && params.vaccine_doses === 2) {
+          const lower = fmtScalar(cfg, value as number);
+          const upper = fmtScalar(
+            cfg,
+            resolveValue(params, cfg.range_with) as number,
+          );
+          return [cfg.label, `Dose 1: ${lower}; Dose 2: ${upper}`];
+        }
+        return buildRow(path, cfg, value, groupLabels);
+      });
     if (rows.length) {
       tables.push({ title: section.title, head: PARAM_TABLE_HEAD, body: rows });
     }

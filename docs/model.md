@@ -6,7 +6,7 @@ This is a Susceptible-Exposed-Infectious-Removed (SEIR) compartmental ordinary d
 
 In a compartmental ODE model, individuals move through discrete disease states, with the time spent by individuals in each state exponentially distributed across individuals.
 Individuals are assumed to have a constant infectiousness while in the Infectious state.
-This is conceptually equivalent to a person having, while infectious, a fixed probability of infecting each susceptible person they contact.
+This assumption is conceptually equivalent to a person having, while infectious, a fixed probability of transmitting the virus during each contact with a susceptible person.
 Individuals are not infectious at all while in the Susceptible, Exposed, and Removed states.
 Removed individuals cannot be re-infected.
 
@@ -19,7 +19,7 @@ Symptomatic infections are assumed equally infectious as asymptomatic infections
 
 Hospitalization and death are included in the model, but only as counting functions.
 Upon infection, some proportion of people will go on to these outcomes at some later time, depending on model parameters and other interventions.
-The model makes the simplifying assumption that hospitalization and death have no impact on disease dynamics.
+The model makes the simplifying assumptions that hospitalization and death have no impact on disease dynamics and that all deaths occur among people who were hospitalized.
 
 ### Interventions
 
@@ -70,8 +70,6 @@ This factor can be different for each pair of age groups.
 For example, school closures may substantially reduce child-child contacts while increasing child-adult contacts.
 
 Each adjustment is a proportional reduction relative to that pair's contact rate without the intervention.
-For example, a 50% reduction halves the contact rate, a 0% reduction leaves the rate unchanged, and -10% reduction *increases* the rate by 10%.
-
 The adjustments operate on the contact rate between each pair of groups separately.
 Reducing one rate does not redistribute contacts to other groups.
 
@@ -82,7 +80,7 @@ Reducing one rate does not redistribute contacts to other groups.
 The key dynamical compartments, where $i$ represents age group, are:
 
 - $\mathrm{SU}_i$: unvaccinated susceptible individuals
-- $\mathrm{EU}_i$: exposed (i.e., latent) individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
+- $\mathrm{EU}_i$: exposed (i.e., latently infected) individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
 - $\mathrm{IU}_i$: infectious individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
 - $\mathrm{RU}_i$: removed individuals who were not vaccinated or had not completed the dose-to-protection delay at the time of exposure
 - $\mathrm{SV}_i$: susceptible individuals who were vaccinated and have completed their dose-to-protection delay
@@ -130,8 +128,8 @@ The matrix is normalized so that the dominant eigenvalue of $\mathbf{C}$ is 1, t
 
 - $T_E$: mean duration of latent period
 - $T_I$: mean duration of infectious period
-- $T_H^\mathrm{pre}$: mean delay between infection (i.e., exposure) and hospitalization, among those who are hospitalized
-- $T_D^\mathrm{pre}$: mean delay between infection (i.e., exposure) and death, among those who die
+- $T_H^\mathrm{pre}$: mean delay between infection and hospitalization, among those who are hospitalized
+- $T_D^\mathrm{pre}$: mean delay between infection and death, among those who die
 
 #### Vaccination
 
@@ -140,15 +138,15 @@ The matrix is normalized so that the dominant eigenvalue of $\mathbf{C}$ is 1, t
 - $t_V$: start of (first dose) vaccine administration
 - $\Delta t_{V2}$: delay from $t_V$ before beginning administration of second doses
 - $p_{V2}$: fraction of all vaccinees who receive 2 doses
-- Derive: $\dot{V}_1(t)$: time-varying first dose administration rate (number of people per time)
-- Derive: $\dot{V}_2(t)$
 
 #### Vaccine effectiveness
 
 - $\tau_\mathrm{ramp}$: dose-to-protection delay
-- $\mathrm{VE}_S$: effectiveness for susceptibility (i.e., against being infected)
-- $\mathrm{VE}_{P,Y|I}$: effectiveness for symptoms given infection.
-- $\mathrm{VE}_{2S}$, etc.: effectiveness of two doses (N.B.: this is not an incremental quantity; we expect $\mathrm{VE}_{2S} \geq \mathrm{VE}_S$)
+- $\mathrm{VE}_S$: vaccine effectiveness against infection
+- $\mathrm{VE}_P$: vaccine effectiveness against symptomatic illness given infection
+
+When there are two doses, we define the effectiveness of two doses as $\mathrm{VE}_{2S}$ and $\mathrm{VE}_{2P}$.
+These are measured with respect to the unvaccinated, not the singly-vaccinated, so we require $\mathrm{VE}_S \leq \mathrm{VE}_{2S}$ and $\mathrm{VE}_P \leq \mathrm{VE}_{2P}$.
 
 Note that:
 
@@ -239,8 +237,8 @@ The fluxes into the vaccine-protected compartments are:
 
 $$
   \begin{align*}
-    f(t, \mathrm{SU}_i, \mathrm{SV}_i(t))  & = \frac{\mathrm{SU}}{\mathrm{SU}(t) + \mathrm{EU}(t) + \mathrm{IU}(t) + \mathrm{RU}(t)} \frac{N_i}{N} \dot{V}_1(t - \tau_\mathrm{ramp})    \\
-    f(t, \mathrm{SV}_i, \mathrm{S2V}_i(t)) & = \frac{\mathrm{SV}(t)}{\mathrm{SV}(t) + \mathrm{EV}(t) + \mathrm{IV}(t) + \mathrm{RV}(t)} \frac{N_i}{N} \dot{V}_2(t - \tau_\mathrm{ramp})
+    f(t, \mathrm{SU}_i, \mathrm{SV}_i)  & = \frac{\mathrm{SU}_i(t)}{\mathrm{SU}_i(t) + \mathrm{EU}_i(t) + \mathrm{IU}_i(t) + \mathrm{RU}_i(t)} \frac{N_i}{N} \dot{V}_1(t - \tau_\mathrm{ramp}) \\
+    f(t, \mathrm{SV}_i, \mathrm{S2V}_i) & = \frac{\mathrm{SV}_i(t)}{\mathrm{SV}_i(t) + \mathrm{EV}_i(t) + \mathrm{IV}_i(t) + \mathrm{RV}_i(t)} \frac{N_i}{N} \dot{V}_2(t - \tau_\mathrm{ramp})
   \end{align*}
 $$
 
@@ -249,17 +247,21 @@ Thus, individuals keep their vaccine protection status (U, V, or 2V) as they tra
 
 #### Transmission
 
-Under the default vaccine assumptions, the effective number of infectious people in group $j$ (`i_effective`), accounting for symptom prevention and outpatient antiviral treatment, is:
+Under the default vaccine assumptions, the effective number of infectious people in group $j$, accounting for symptom prevention and outpatient antiviral treatment, is:
 
 $$
-  I^\mathrm{eff}_j(t)
-  = \mathrm{IU}_j(t) \times (1 - \mathrm{FS}_j A_\mathrm{op} \mathrm{AVE}_I)
-    + \mathrm{IV}_j(t)
-    \times \left[ 1 - \mathrm{FS}_j (1 - \mathrm{VE}_P) A_\mathrm{op} \mathrm{AVE}_I \right]
+  \begin{align*}
+    I^\mathrm{eff}_j(t)
+     & = \mathrm{IU}_j(t) \times (1 - \mathrm{FS}_j A_\mathrm{op} \mathrm{AVE}_I) \\
+     & \quad + \mathrm{IV}_j(t)
+    \times \left[ 1 - \mathrm{FS}_j (1 - \mathrm{VE}_P) A_\mathrm{op} \mathrm{AVE}_I \right] \\
+     & \quad + \mathrm{I2V}_j(t)
+    \times \left[ 1 - \mathrm{FS}_j (1 - \mathrm{VE}_{2P}) A_\mathrm{op} \mathrm{AVE}_I \right]
+  \end{align*}
 $$
 
 Note that symptomatic infections are assumed equally infectious as asymptomatic infections.
-The force of infection on age group $i$ (`infection_rate`, modulo a factor of the population fractions) is:
+The force of infection on age group $i$ is:
 
 $$
   \phi_i(t) = \frac{\beta}{N} \sum_j c_{ij} I^\mathrm{eff}_j(t)
@@ -269,17 +271,18 @@ Note that $\beta$ is divided by $N$ to convert from numbers of people (in terms 
 
 $$
   \begin{align*}
-    f(t, \mathrm{SU_i, \mathrm{EU}_i}) & = \phi_i \frac{\mathrm{SU}_i(t)}{N_i/N}                     \\
-    f(t, \mathrm{SV_i, \mathrm{EV}_i}) & = \phi_i (1 - \mathrm{VE}_S) \frac{\mathrm{SV}_i(t)}{N_i/N}
+    f(t, \mathrm{SU}_i, \mathrm{EU}_i)   & = \phi_i \frac{\mathrm{SU}_i(t)}{N_i/N}                         \\
+    f(t, \mathrm{SV}_i, \mathrm{EV}_i)   & = \phi_i (1 - \mathrm{VE}_S) \frac{\mathrm{SV}_i(t)}{N_i/N}     \\
+    f(t, \mathrm{S2V}_i, \mathrm{E2V}_i) & = \phi_i (1 - \mathrm{VE}_{2S}) \frac{\mathrm{S2V}_i(t)}{N_i/N}
   \end{align*}
 $$
 
-#### Latency and infectiousness
+#### Latency, infectiousness, and recovery
 
 $$
   \begin{align*}
-    f(t, \mathrm{EU}_i, \mathrm{IU}_i) & = \mathrm{EU}_i(t) \times \frac{1}{T_E} \\
-    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \times \frac{1}{T_I}
+    f(t, \mathrm{EU}_i, \mathrm{IU}_i) & = \mathrm{EU}_i(t) \frac{1}{T_E} \\
+    f(t, \mathrm{IU}_i, \mathrm{RU}_i) & = \mathrm{IU}_i(t) \frac{1}{T_I}
   \end{align*}
 $$
 
@@ -287,29 +290,29 @@ and similarly for the vaccinated compartments.
 
 #### Severity
 
-The rate of new infections is:
+Cumulative counts of outcomes are tracked using auxiliary compartments.
+These compartments are for accounting purposes only.
 
-$$
-  \dot{I}^\mathrm{cum}_i(t) = f(t, \mathrm{EU}_i, \mathrm{IU}_i)
-                              + f(t, \mathrm{EV}_i, \mathrm{IV}_i)
-$$
-
-The rate of new symptomatic infections is:
+Cumulative numbers of symptomatic infections are tracked in auxiliary compartments $Y^\mathrm{cum}_i$ that do not affect the transmission dynamics.
+Symptom onset is assumed to occur at the onset of infectiousness (i.e., the $E \to I$ transition).
+The rates of new symptomatic infections are:
 
 $$
   \dot{Y}^\mathrm{cum}_i(t)
   = \mathrm{FS}_i
-    \times \left[ f(t, \mathrm{EU}_i, \mathrm{IU}_i) + (1 - \mathrm{VE}_P) f(t, \mathrm{EV}_i, \mathrm{IV}_i) \right]
+    \times \left[ f(t, \mathrm{EU}_i, \mathrm{IU}_i) + (1 - \mathrm{VE}_P) f(t, \mathrm{EV}_i, \mathrm{IV}_i) + (1 - \mathrm{VE}_{2P}) f(t, \mathrm{E2V}_i, \mathrm{I2V}_i) \right]
 $$
 
-The numbers of hospitalizations and deaths are:
+Cumulative numbers of hospitalizations and deaths are tracked in auxiliary compartments $H^\mathrm{cum}_i$ and $D^\mathrm{cum}_i$.
+To create exponentially-distributed delays from onset of infectiousness to hospitalization and death, counts are created in auxiliary compartments $H^\mathrm{pre}_i$ and $D^\mathrm{pre}_i$.
+The counts then flow into $H^\mathrm{cum}_i$ and $D^\mathrm{cum}_i$.
 
 $$
   \begin{align*}
-    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t) \\
-    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \times \frac{1}{T_H^\mathrm{pre}}                                     \\
-    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \mathrm{HFR}_i \times \dot{H}^\mathrm{pre}_i(t) \\
-    \dot{D}^\mathrm{cum}_i(t) & = D^\mathrm{pre}_i(t) \times \frac{1}{T_D^\mathrm{pre}}
+    \dot{H}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) \times \mathrm{SHR}_i \times \dot{Y}^\mathrm{cum}_i(t) - H^\mathrm{pre}_i(t) \frac{1}{T_H^\mathrm{pre}}                                                          \\
+    \dot{D}^\mathrm{pre}_i(t) & = (1 - A_\mathrm{op} \mathrm{AVE}_H) (1 - A_\mathrm{ip} \mathrm{AVE}_D) \times \mathrm{SHR}_i \times \mathrm{HFR}_i \times \dot{Y}^\mathrm{cum}_i(t) - D^\mathrm{pre}_i(t) \frac{1}{T_D^\mathrm{pre}} \\
+    \dot{H}^\mathrm{cum}_i(t) & = H^\mathrm{pre}_i(t) \frac{1}{T_H^\mathrm{pre}}                                                                                                                                                      \\
+    \dot{D}^\mathrm{cum}_i(t) & = D^\mathrm{pre}_i(t) \frac{1}{T_D^\mathrm{pre}}
   \end{align*}
 $$
 
@@ -323,7 +326,7 @@ Define the parameters:
 - $\Delta t_\mathrm{duration}$: duration of the intervention
 - $\mathrm{Eff}_{ij}$: proportional reduction in the contact rate between age groups $i$ and $j$, assumed constant over the duration, with $\mathrm{Eff}_{ij} = \mathrm{Eff}_{ji}$
 
-During the period $t_\mathrm{start} \leq t < t_\mathrm{start} + \Delta t_\mathrm{duration}$, the effective contact rate between age groups $i$ and $j$ changes from $\beta c_{ij}$ to $(1 - \mathrm{Eff}_{ij}) \beta c_{ij}$.
+During the period $t_\mathrm{start} \leq t < t_\mathrm{start} + \Delta t_\mathrm{duration}$, the effective contact rate between age groups $i$ and $j$ decreases from $\beta c_{ij}$ to $(1 - \mathrm{Eff}_{ij}) \beta c_{ij}$.
 
 ### Vaccination and antivirals
 
@@ -342,7 +345,7 @@ See the base model description above.
 #### Population size
 
 - **Presets:** 330,000,000 (default); 10,000,000; 1,000,000
-- **Range:** ≥ 10,000
+- **Range:** 10,000–400,000,000
 - **Description:** The total number of people in the simulation
 
 #### Prior immunity
@@ -354,7 +357,7 @@ See the base model description above.
 #### Initial infections per million population
 
 - **Default:** 3
-- **Range:** 0–1,000,000
+- **Range:** 0–1,000
 - **Description:** Number of people infected per million population at the start of the simulation
 
 #### Pandemic severity presets
@@ -385,7 +388,7 @@ See the base model description above.
 
 #### Basic reproduction number
 
-- **Range:** 1.0–2.0
+- **Range:** 1.0–2.5
 - **Description:** Average number of people infected by one infectious person in a population with no prior immunity and no public health interventions
 - **References:** [Reed et al. (2013)](https://doi.org/10.3201/eid1901.120124), [Biggerstaff et al. (2014)](https://doi.org/10.1186/1471-2334-14-480), [Qualls et al. (2017)](http://dx.doi.org/10.15585/mmwr.rr6601a1)
 
@@ -446,7 +449,7 @@ See the base model description above.
 - **Range:** 0 to *Population size* × *Number of doses*
 - **Description:** Total number of vaccine doses available during the simulation
 
-#### Daily administration rate
+#### Maximum daily administration rate
 
 - **Population presets:** 330 million: 2,000,000 (default); 10 million: 100,000; 1 million: 10,000
 - **Range:** 0 to *Population size* ÷ 10
@@ -459,7 +462,7 @@ See the base model description above.
 - **Range:** 14 to *Simulation duration (days)*
 - **Description:** Time that a person must wait before receiving their second dose, in days
 
-#### Fraction of vaccinees who receive 2 doses (two-dose schedule only)
+#### Proportion of vaccinees who receive 2 doses (two-dose schedule only)
 
 - **Default:** 90%
 - **Range:** 0%–100%
@@ -475,33 +478,27 @@ See the base model description above.
 
 #### Vaccine effectiveness against infection
 
-- **Default:** 5%
+- **Default:** Dose 1: 5%; dose 2: 10%
 - **Range:** Low: 0% to 5%; Medium: >5% to 25%; High: >25% to 75%
 - **Description:** Proportional reduction in the probability of becoming infected after vaccine protection develops
+- **Two-dose label:** Vaccine effectiveness against infection (1st and 2nd dose)
+- **Two-dose description:** Proportional reduction in the probability of becoming infected after vaccine protection develops.
+  The left handle is the effect after the first dose, the right handle after the second.
 - **References:** [Grijalva et al. (2024)](https://doi.org/10.1001/jamanetworkopen.2024.46814), [Belongia et al. (2016)](https://doi.org/10.1016/S1473-3099(16)00129-8)
-
-#### Vaccine effectiveness for susceptibility (2nd dose) (two-dose schedule only)
-
-- **Default:** 10%
-- **Range:** Low: 0% to 5%; Medium: >5% to 25%; High: >25% to 75%
-- **Description:** Proportion of potential infections among the vaccine-protected that are averted, after the second dose
 
 #### Vaccine effectiveness against symptomatic illness given infection
 
-- **Default:** 65%
+- **Default:** Dose 1: 65%; dose 2: 75%
 - **Range:** Low: 0% to 30%; Medium: >30% to 60%; High: >60% to 100%
-- **Description:** Proportional reduction in the probability of developing symptoms, among people who become infected after vaccine protection develops
+- **Description:** Proportional reduction in the probability of developing symptoms among people who become infected after vaccine protection develops
+- **Two-dose label:** Vaccine effectiveness against progression to symptomatic illness (1st and 2nd dose)
+- **Two-dose description:** Proportional reduction in the probability of developing symptoms among people who become infected after vaccine protection develops.
+  The left handle is the effect after the first dose, the right handle after the second.
 - **References:** [CDC (2026)](https://www.cdc.gov/flu-vaccines-work/php/effectiveness-studies/index.html), [Belongia et al. (2016)](https://doi.org/10.1016/S1473-3099(16)00129-8)
-
-#### Vaccine effectiveness against symptomatic illness given infection (2nd dose) (two-dose schedule only)
-
-- **Default:** 75%
-- **Range:** Low: 0% to 30%; Medium: >30% to 60%; High: >60% to 100%
-- **Description:** Proportional reduction in the probability of developing symptoms, among people who become infected, after the second dose
 
 ### Antiviral treatment
 
-#### Fraction of symptomatic illnesses that receive outpatient antivirals
+#### Proportion of symptomatic illnesses that receive outpatient antivirals
 
 - **Default:** 10%
 - **Range:** 0%–100%
@@ -524,7 +521,7 @@ See the base model description above.
   The model does not explicitly incorporate the timing of antiviral treatment.
 - **References:** [Morris et al. (2026)](https://doi.org/10.64898/2026.09.10.26362674), [Morris et al. (2025)](https://doi.org/10.1093/infdis/jiaf061)
 
-#### Fraction of hospitalized patients that receive inpatient antivirals
+#### Proportion of hospitalized patients that receive inpatient antivirals
 
 - **Default:** 85%
 - **Range:** 0%–100%
@@ -562,9 +559,8 @@ See the base model description above.
 
 #### Reduction in absolute contact rate
 
-- **Range:** -100% to 100%
+- **Range:** 0%–100%
 - **Description:** Proportional reduction in the absolute contact rate within or between the indicated age groups, relative to that pair's rate without the intervention.
-  A value of 50% halves that rate; 0% leaves it unchanged; negative reductions increase the rate.
   Rates are not renormalized to preserve the total.
   The same proportional change applies in both directions (e.g., child-to-adult and adult-to-child).
 - **References:** [Phuong et al. (2025)](https://doi.org/10.1186/s12879-025-10917-3), [Zhang et al. (2020)](https://doi.org/10.1126/science.abb8001)
