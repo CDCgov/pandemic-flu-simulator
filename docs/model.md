@@ -66,9 +66,6 @@ Inpatient antivirals have no effect on transmission.
 The model assumes that an intervention takes effect on some date, immediately adjusting the contact rate for each pair of age groups (adult-adult, adult-child, child-child).
 When the intervention ends, the contact rates immediately return to their pre-intervention values.
 
-This factor can be different for each pair of age groups.
-For example, school closures may substantially reduce child-child contacts while increasing child-adult contacts.
-
 Each adjustment is a proportional reduction relative to that pair's contact rate without the intervention.
 The adjustments operate on the contact rate between each pair of groups separately.
 Reducing one rate does not redistribute contacts to other groups.
@@ -128,8 +125,8 @@ The matrix is normalized so that the dominant eigenvalue of $\mathbf{C}$ is 1, t
 
 - $T_E$: mean duration of latent period
 - $T_I$: mean duration of infectious period
-- $T_H^\mathrm{pre}$: mean delay between infection and hospitalization, among those who are hospitalized
-- $T_D^\mathrm{pre}$: mean delay between infection and death, among those who die
+- $T_H^\mathrm{pre}$: mean delay between symptom onset and hospitalization, among those who are hospitalized
+- $T_D^\mathrm{pre}$: mean delay between symptom onset and death, among those who die
 
 #### Vaccination
 
@@ -304,7 +301,7 @@ $$
 $$
 
 Cumulative numbers of hospitalizations and deaths are tracked in auxiliary compartments $H^\mathrm{cum}_i$ and $D^\mathrm{cum}_i$.
-To create exponentially-distributed delays from onset of infectiousness to hospitalization and death, counts are created in auxiliary compartments $H^\mathrm{pre}_i$ and $D^\mathrm{pre}_i$.
+To create exponentially-distributed delays from symptom onset to hospitalization and death, counts are created in auxiliary compartments $H^\mathrm{pre}_i$ and $D^\mathrm{pre}_i$.
 The counts then flow into $H^\mathrm{cum}_i$ and $D^\mathrm{cum}_i$.
 
 $$
