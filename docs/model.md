@@ -185,7 +185,7 @@ First, reconcile the total population size $N$, initial infections $J$, and numb
 The model implementation will, in the case of conflicting user input, prefer immunity to infection.
 (E.g., if $\mathrm{RU}_\bullet(0)/N$ is set to 100%, then there will be zero incident infections at all times.)
 
-Second, split the initial infections $J$ across $\mathrm{EU}_\bullet(0)$ and $\mathrm{IU}_\bullet(0)$ according to the average incubation and infectious period durations:
+Second, split the initial infections $J$ across $\mathrm{EU}_\bullet(0)$ and $\mathrm{IU}_\bullet(0)$ according to the average latent and infectious period durations:
 
 $$
   \begin{gather*}
@@ -469,7 +469,7 @@ See the base model description above.
 
 - **Default:** 14
 - **Range:** 0–30
-- **Description:** Time from vaccination until protection (for both one-dose or two-dose schedule).
+- **Description:** Time from vaccination until protection (for both one-dose or two-dose schedules).
   Individuals infected before the delay is complete have no protection from vaccination.
 - **References:** [CDC (2025)](https://www.cdc.gov/flu/vaccines/vaccinations.html)
 
