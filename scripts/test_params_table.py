@@ -9,7 +9,14 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from params_table import PRESET_TITLES, build, card_title, format_range, preset_keys
+from params_table import (
+    PRESET_TITLES,
+    build,
+    card_title,
+    format_number,
+    format_range,
+    preset_keys,
+)
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "src/config"
 
@@ -20,9 +27,10 @@ class RealConfigTest(unittest.TestCase):
         config = tomllib.loads((CONFIG_DIR / "ui-params.toml").read_text("utf-8"))
         cls.presets = tomllib.loads((CONFIG_DIR / "presets.toml").read_text("utf-8"))
         cls.fields = {key: table for key, table in config.items() if "section" in table}
+        cls.markdown = build(config, cls.presets)
         cls.card_titles = [
             line.removeprefix("#### ")
-            for line in build(config, cls.presets).splitlines()
+            for line in cls.markdown.splitlines()
             if line.startswith("#### ")
         ]
 
@@ -30,6 +38,21 @@ class RealConfigTest(unittest.TestCase):
         for key, field in self.fields.items():
             with self.subTest(key):
                 self.assertEqual(self.card_titles.count(card_title(field)), 1)
+
+    def test_paired_slider_has_one_card_with_both_doses(self):
+        for key in ("vaccine_ve_s", "vaccine_ve_p"):
+            with self.subTest(key):
+                field = self.fields[key]
+                self.assertNotIn(field["range_with"], self.fields)
+                _, heading, rest = self.markdown.partition(f"#### {field['label']}\n")
+                self.assertTrue(heading)
+                card = rest.split("\n###", 1)[0]
+                lower = format_number(field["default"], field["type"])
+                upper = format_number(field["range_upper_default"], field["type"])
+                self.assertIn(f"**Default:** Dose 1: {lower}; dose 2: {upper}", card)
+                self.assertEqual(card.count("**Range:**"), 1)
+                self.assertIn(field["range_label"], card)
+                self.assertIn(field["range_tooltip"], card)
 
     def test_preset_card_comes_just_before_the_first_parameter_it_sets(self):
         for group, title in PRESET_TITLES.items():

@@ -10,6 +10,7 @@ src/config/ui-params.toml (labels, defaults, ranges, tooltips, citations)
 and src/config/presets.toml. Cards follow ui-params.toml order. A preset
 group is listed just before the first parameter it sets, and a parameter
 set by a preset shows the preset values in place of a default.
+Paired sliders get one card with both dose defaults and the two-dose wording.
 
 A bound that follows other parameters (`max_from`) is written out with
 their labels. A parameter may declare references, rendered as a list of links:
@@ -182,14 +183,6 @@ def build(config: dict, presets: dict) -> str:
         for group, choices in presets.items()
         for key in preset_keys(choices, fields)
     }
-    # A paired slider's bands also describe its second-dose field.
-    bands = {}
-    for key, field in fields.items():
-        if "bands" in field:
-            bands[key] = field["bands"]
-            if "range_with" in field:
-                bands[field["range_with"]] = field["bands"]
-
     lines: list[str] = []
     for section, title in SECTIONS.items():
         lines += [f"### {title}", ""]
@@ -207,12 +200,19 @@ def build(config: dict, presets: dict) -> str:
                 lines.append(population_presets_line(key, presets[group], fields, labels))
             elif group is None:
                 default = format_value(field, field["default"], labels)
+                if "range_with" in field:
+                    upper = format_value(field, field["range_upper_default"], labels)
+                    default = f"Dose 1: {default}; dose 2: {upper}"
                 lines.append(f"- **Default:** {default}")
-            range_text = format_range(field, bands.get(key), fields)
+            range_text = format_range(field, field.get("bands"), fields)
             if range_text:
                 lines.append(f"- **Range:** {range_text}")
             if "tooltip" in field:
                 lines.append(f"- **Description:** {field['tooltip']}")
+            if "range_label" in field:
+                lines.append(f"- **Two-dose label:** {field['range_label']}")
+            if "range_tooltip" in field:
+                lines.append(f"- **Two-dose description:** {field['range_tooltip']}")
             if "citations" in field:
                 links = ", ".join(f"[{c['text']}]({c['url']})" for c in field["citations"])
                 lines.append(f"- **References:** {links}")

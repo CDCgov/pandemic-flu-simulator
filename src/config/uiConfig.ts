@@ -24,8 +24,9 @@ export interface FieldConfig {
   show_when_doses_2?: boolean;
   label: string;
   tooltip?: string;
-  // Path of the 2-dose companion rendered as this field's upper handle.
+  // Parameter and default for this field's upper handle in two-dose mode.
   range_with?: string;
+  range_upper_default?: number;
   // Used when paired with the 2-dose companion on one two-handle slider.
   range_label?: string;
   range_tooltip?: string;
@@ -70,14 +71,15 @@ function flatten(
 const parsedToml = parse(rawToml) as Record<string, unknown>;
 const config = flatten(parsedToml);
 
-// Each table's `default` is the frontend's runtime default for that field.
-export const DEFAULT_PARAMETERS = Object.fromEntries(
+// Each table supplies its own default and, for a paired slider, the upper
+// handle's default. The runtime parameters are still separate scalar fields.
+const defaults = Object.fromEntries(
   Object.entries(parsedToml).flatMap(([key, value]) =>
     value && typeof value === "object" && "default" in value
       ? [[key, (value as Record<string, unknown>).default]]
       : [],
   ),
-) as unknown as Parameters;
+);
 
 export function getField(path: string): FieldConfig {
   const entry = config[path];
@@ -96,19 +98,29 @@ export function rangePairs(): [string, string][] {
     .map(([path, cfg]) => [path, cfg.range_with as string]);
 }
 
-// Both handles share one scale, so the paired configs have to agree. Checked
-// once here rather than during render, where a throw would blank the app.
+// Both handles use the lower field's config. The upper parameter must have
+// exactly one source of defaults and no separate table.
 for (const [lower, upper] of rangePairs()) {
-  const a = getField(lower);
-  const b = getField(upper);
-  for (const key of ["min", "max", "step", "type", "slider"] as const) {
-    if (a[key] !== b[key]) {
-      throw new Error(
-        `ui-params.toml: paired "${lower}"/"${upper}" disagree on "${key}"`,
-      );
-    }
+  const upperDefault = getField(lower).range_upper_default;
+  const lowerDefault = defaults[lower];
+  if (Object.hasOwn(parsedToml, upper) || Object.hasOwn(defaults, upper)) {
+    throw new Error(`ui-params.toml: duplicate config for "${upper}"`);
   }
+  if (
+    typeof lowerDefault !== "number" ||
+    !Number.isFinite(lowerDefault) ||
+    typeof upperDefault !== "number" ||
+    !Number.isFinite(upperDefault) ||
+    upperDefault < lowerDefault
+  ) {
+    throw new Error(
+      `ui-params.toml: "${lower}" needs numeric defaults with default <= range_upper_default`,
+    );
+  }
+  defaults[upper] = upperDefault;
 }
+
+export const DEFAULT_PARAMETERS = defaults as unknown as Parameters;
 
 // A derived bound has to name real parameters, and leaves no room for a
 // fixed `max` beside it. Checked at load for the same reason as the pairs.
