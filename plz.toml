@@ -43,6 +43,15 @@ env = "pnpm"
 description = "Check that every preset group inherits defaults"
 run = "node scripts/check-presets.mjs"
 
+[tasks.scenario-figure-test]
+description = "Test the standalone scenario figure renderer"
+run = "node --test scripts/test-scenario-figure.mjs"
+
+[tasks.scenario-figure]
+description = "Generate the default vaccination scenario SVG"
+run = "node scripts/scenario-figure.mjs"
+env = "pnpm"
+
 # Format the Rust sources
 [tasks.format-rust]
 dir = "model"
