@@ -11,6 +11,11 @@ import SummaryView from "./SummaryView.vue";
 import { useParams, type ModelOutputExport, type OutputItemGrouped, type OutputTypeLabel } from "../composables/useParams";
 import { useModelRun } from "../composables/useModelRun";
 import { pickScale, type ChartData } from "../utils/chartScale";
+import {
+  communityWindow,
+  formatDayRange,
+  vaccineWindow,
+} from "../utils/interventionWindows";
 import { REPORT_CHART_WIDTH, reportChartsVisible } from "../utils/pdfReport";
 import { slugify } from "../utils/slugify";
 
@@ -129,43 +134,31 @@ function buildAreaSections(
     return best;
   };
 
-  if (
-    params.vaccine_enabled &&
-    params.vaccine_administration_rate > 0 &&
-    params.vaccine_doses_available > 0
-  ) {
-    const campaignDays =
-      params.vaccine_doses_available / params.vaccine_administration_rate;
-    const startDay = params.vaccine_start;
-    const endDay = Math.min(params.days, startDay + campaignDays);
-    if (endDay > startDay) {
-      sections.push({
-        seriesIndex,
-        startIndex: atDay(startDay),
-        endIndex: atDay(endDay),
-        color: "var(--accent)",
-        opacity: 0.18,
-        label: `Day ${Math.round(startDay)}–${Math.round(endDay)}`,
-        description: `${formatDoses(params.vaccine_doses_available)} vaccine doses administered`,
-        legend,
-        inlineLabelStyle: SECTION_LABEL_STYLE,
-        inlineDescriptionStyle: SECTION_LABEL_STYLE,
-      });
-    }
-  }
-
-  if (params.community_enabled && params.community_duration > 0) {
-    const end = Math.min(
-      params.days,
-      params.community_start + params.community_duration,
-    );
+  const vaccine = params.vaccine_enabled ? vaccineWindow(params) : null;
+  if (vaccine) {
     sections.push({
       seriesIndex,
-      startIndex: atDay(params.community_start),
-      endIndex: atDay(end),
+      startIndex: atDay(vaccine.start),
+      endIndex: atDay(vaccine.end),
+      color: "var(--accent)",
+      opacity: 0.18,
+      label: `Day ${formatDayRange(vaccine)}`,
+      description: `${formatDoses(params.vaccine_doses_available)} vaccine doses administered`,
+      legend,
+      inlineLabelStyle: SECTION_LABEL_STYLE,
+      inlineDescriptionStyle: SECTION_LABEL_STYLE,
+    });
+  }
+
+  const community = params.community_enabled ? communityWindow(params) : null;
+  if (community) {
+    sections.push({
+      seriesIndex,
+      startIndex: atDay(community.start),
+      endIndex: atDay(community.end),
       color: "#f59e0b",
       opacity: 0.15,
-      label: `Day ${Math.round(params.community_start)}–${Math.round(end)}`,
+      label: `Day ${formatDayRange(community)}`,
       description: "Changes in social contact",
       legend,
       inlineLabelStyle: SECTION_LABEL_STYLE,
