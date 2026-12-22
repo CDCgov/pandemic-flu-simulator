@@ -15,8 +15,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       cfasim-ui:
-        specifier: ^0.17.3
-        version: 0.17.3(vue@3.5.45(typescript@5.9.3))
+        specifier: ^0.17.7
+        version: 0.17.7(vue@3.5.45(typescript@5.9.3))
       jspdf:
         specifier: ^4.2.1
         version: 4.2.1
@@ -90,36 +90,36 @@ packages:
     resolution: {integrity: sha512-WCsemW40Cpc6gouC1SrY6PBaZ+oLRlEVY9XBvZBI7il/HyUrb2nJ505wE1MHEFyDZNnrWDEuy4jL50WVHfTTSQ==}
     engines: {node: '>=6.9.0'}
 
-  '@cfasim-ui/charts@0.17.3':
-    resolution: {integrity: sha512-er5/ld7GKSavxUwAlFjmufidSLAQvp2H53e9I/ys7DwYvLloEe1YOjU+HiFYN2sBOC2iz08EA2h1DN0PBKZjDw==}
+  '@cfasim-ui/charts@0.17.7':
+    resolution: {integrity: sha512-DYtRC4o3UdIaLE1IKi5DK6Ib0DHgQjlvDgqghBB6DNPDc3nsyfD9m01Qus8d9zWomNv0lArS5cMF3SVvM9xWMw==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@cfasim-ui/components@0.17.3':
-    resolution: {integrity: sha512-f5zxaFa3dz4God9ZKKL6CWCN72b+sClKRnylF08Lz9JzietkUpyRLD3WGp0xUV1i4ppwmezmwoOv9pIkec5bQQ==}
+  '@cfasim-ui/components@0.17.7':
+    resolution: {integrity: sha512-Tcw9iar8ksV82u42s7VVnVQOL2S/Bz3ZKwfTSxyPDnvMC/PkRc2VNDV7NgSvJBu4qcaIJqex4ILvx8h2zYBMnA==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@cfasim-ui/pyodide@0.17.3':
-    resolution: {integrity: sha512-+p9z1zkaLlRLWgk8Pb2N3ICXvl6aBYezvngQcIN+cuMMcNSDXEZxNNQX32gO35jY4VSrx3houjkhXtrLQK1PLw==}
+  '@cfasim-ui/pyodide@0.17.7':
+    resolution: {integrity: sha512-AAG92RV2IVm32+gL51Hko2UJ+kd3MMXIKTLxPdbR9bnuhIZWzf9goiORsFYn/9zOJ7LK8T7MkTBR6YpgbFSbpw==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@cfasim-ui/server@0.17.3':
-    resolution: {integrity: sha512-7nTG2UnV/6zqD1yB6wEkpGZI8oXv61FR2Uc9btrg8o47IYyaioOL2mlwIY67rNUpxFv1ztk/iRfXF6rQsUduaQ==}
+  '@cfasim-ui/server@0.17.7':
+    resolution: {integrity: sha512-qbzT0QBRVrzyQycYPNq6BrfGqP+kRYNrVTY4iox0zsTq5VMzmY28jUeBjScm9P8OieuEpK4rIY0BbLiUMaWp+A==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@cfasim-ui/shared@0.17.3':
-    resolution: {integrity: sha512-pnJJWBIXRbaFfu5ly7FR4Qe5UUOnZ2e43IOqcedoN9zqQCIppc3CjSRjuuXCFcIH2KTMEgF97WiHkVpAXpfnnA==}
+  '@cfasim-ui/shared@0.17.7':
+    resolution: {integrity: sha512-A/+eMzxdD6JdbXIcHe1psPdgBAoReGHqTYmyxHk0M7aoM/CfbL5CbqunguW3ffn42FY83AU4STlFZF7NokWV2w==}
     peerDependencies:
       vue: ^3.5.0
 
-  '@cfasim-ui/theme@0.17.3':
-    resolution: {integrity: sha512-E9QEUvtlEtyNrYUK2X6lnKRRBqnX1aX70J6aY7mOhelrsABgW1kh7ZV2FdFSDofPBQ/AtuJnQxzUAMNLRLQyLA==}
+  '@cfasim-ui/theme@0.17.7':
+    resolution: {integrity: sha512-m2YpFbiPnsubLBm4SGnugvF4ryFeeDk2EtTQIGOTXfAU7zwOHvyuz8Ou238a4cUZ6mWTmbeWWSHz8V7pte7xAw==}
 
-  '@cfasim-ui/wasm@0.17.3':
-    resolution: {integrity: sha512-QHXxZWnup6lhYPCZVxPRzKgHFJSwNcmEK9cI6fTm3J7hEHWH3nwRurkZIvmfDGHa1Sb366gHoAG2h7DHVtvyow==}
+  '@cfasim-ui/wasm@0.17.7':
+    resolution: {integrity: sha512-qyLNkt7QOelFlkPJtK2KUPV8UBjuHIri6DqI2YzuXYxwadEt7gGkJ7A4S/fSEt0wNQnpSsoCNwBKfwznBpGbBQ==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -130,9 +130,6 @@ packages:
   '@clack/prompts@1.9.0':
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
-
-  '@codemirror/autocomplete@6.20.3':
-    resolution: {integrity: sha512-tlosUqb+3BbxCxZdu4tKeRghPFC+QM7q4X5YhKV2eCmPG+1r2F3f4AaSz5sCrFqUtX4Jh20VFTKecl16MgiV9g==}
 
   '@codemirror/autocomplete@6.20.4':
     resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}
@@ -146,26 +143,17 @@ packages:
   '@codemirror/lang-yaml@6.1.3':
     resolution: {integrity: sha512-AZ8DJBuXGVHybpBQhmZtgew5//4hv3tdkXnr3vDmOUMJRuB6vn/uuwtmTOTlqEaQFg3hQSVeA90NmvIQyUV6FQ==}
 
-  '@codemirror/language@6.12.4':
-    resolution: {integrity: sha512-1q4PaT+o6PbgpkJt4Q8Fv5XJxTy4FUZ4MWETtyiDw3J0Pyr9E2vqcKL+k9wcvjNTIsauxvE7OfmWj3FRPHQ76A==}
-
   '@codemirror/language@6.13.1':
     resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
 
   '@codemirror/legacy-modes@6.5.5':
     resolution: {integrity: sha512-9ltT214oMb3Y1w5eAZMSigzrjzZnMI2Wa3Feq73rU/i4C56MkwrpfswfQYOr28C5pXr6dWwspNTMyeHXlzWMxg==}
 
-  '@codemirror/state@6.7.2':
-    resolution: {integrity: sha512-U3RiPX62Wl/Gx4ftQ7UxLlloSfsFTQqKa+7vFBYteZGCzkp6oBqcsD7iSwniWRGobCAmDcwZSY+Six3+3ztdfg==}
-
   '@codemirror/state@6.7.6':
     resolution: {integrity: sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==}
 
   '@codemirror/streamparser@6.0.0':
     resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
-
-  '@codemirror/view@6.43.10':
-    resolution: {integrity: sha512-vVWLvd4fKWYN/pMcwUrg6dWeublxmSz+V+52ZjW3h64IVN9cRUYLk5Km4JDT9vifxAFfDtNOIFxKYENthcolJQ==}
 
   '@codemirror/view@6.43.15':
     resolution: {integrity: sha512-HHsfpqFeHyXLs983pSRe38Xajs0vFWZQ2BuX0m7Ki8w3jZ5iD8cuR3lBz2/5/X53Dhf32SBHKh6rtSTB6tKeGw==}
@@ -644,8 +632,8 @@ packages:
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
 
-  cfasim-ui@0.17.3:
-    resolution: {integrity: sha512-dsygdwYfn1Q1b02d0xgLytEAi7LsTpzvOhWAlejTjmxcnJCee4F+T4WB6zpqN3hCfH5hdMI3MnikSwoTKqUzyg==}
+  cfasim-ui@0.17.7:
+    resolution: {integrity: sha512-IZfD6T0aFEUkOlusBqkaToRJjwnwXwBd8e8iGC2JViUh6fQVdrHh6yXvVnFNLkOXLjT1ukA2qHuXTz/b7eOVBQ==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -1470,22 +1458,19 @@ snapshots:
       '@babel/helper-string-parser': 7.29.13
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@cfasim-ui/charts@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/charts@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
       d3-geo: 3.1.1
       d3-selection: 3.0.0
       d3-transition: 3.0.1(d3-selection@3.0.0)
       d3-zoom: 3.0.0
-      reka-ui: 2.10.1(vue@3.5.45(typescript@5.9.3))
       topojson-client: 3.1.0
       vue: 3.5.45(typescript@5.9.3)
-    transitivePeerDependencies:
-      - '@vue/composition-api'
 
-  '@cfasim-ui/components@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/components@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/commands': 6.11.1
       '@codemirror/lang-json': 6.0.2
@@ -1502,32 +1487,32 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
 
-  '@cfasim-ui/pyodide@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/pyodide@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
 
-  '@cfasim-ui/server@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/server@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
 
-  '@cfasim-ui/shared@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/shared@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
       vue: 3.5.45(typescript@5.9.3)
 
-  '@cfasim-ui/theme@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/theme@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/charts': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/components': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/charts': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/components': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
 
-  '@cfasim-ui/wasm@0.17.3(vue@3.5.45(typescript@5.9.3))':
+  '@cfasim-ui/wasm@0.17.7(vue@3.5.45(typescript@5.9.3))':
     dependencies:
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
 
   '@clack/core@1.6.0':
@@ -1543,56 +1528,40 @@ snapshots:
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
-  '@codemirror/autocomplete@6.20.3':
-    dependencies:
-      '@codemirror/language': 6.12.4
-      '@codemirror/state': 6.7.2
-      '@codemirror/view': 6.43.10
-      '@lezer/common': 1.5.2
-
   '@codemirror/autocomplete@6.20.4':
     dependencies:
-      '@codemirror/language': 6.12.4
-      '@codemirror/state': 6.7.2
-      '@codemirror/view': 6.43.10
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
       '@lezer/common': 1.5.2
 
   '@codemirror/commands@6.11.1':
     dependencies:
-      '@codemirror/language': 6.12.4
-      '@codemirror/state': 6.7.2
-      '@codemirror/view': 6.43.10
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
       '@lezer/common': 1.5.2
 
   '@codemirror/lang-json@6.0.2':
     dependencies:
-      '@codemirror/language': 6.12.4
+      '@codemirror/language': 6.13.1
       '@lezer/json': 1.0.3
 
   '@codemirror/lang-yaml@6.1.3':
     dependencies:
-      '@codemirror/autocomplete': 6.20.3
-      '@codemirror/language': 6.12.4
-      '@codemirror/state': 6.7.2
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
       '@lezer/common': 1.5.2
       '@lezer/highlight': 1.2.3
       '@lezer/lr': 1.4.10
       '@lezer/yaml': 1.0.4
 
-  '@codemirror/language@6.12.4':
-    dependencies:
-      '@codemirror/state': 6.7.2
-      '@codemirror/view': 6.43.10
-      '@lezer/common': 1.5.2
-      '@lezer/highlight': 1.2.3
-      '@lezer/lr': 1.4.10
-      style-mod: 4.1.3
-
   '@codemirror/language@6.13.1':
     dependencies:
-      '@codemirror/state': 6.7.2
+      '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.43.10
+      '@codemirror/view': 6.43.15
       '@lezer/common': 1.5.2
       '@lezer/highlight': 1.2.3
       '@lezer/lr': 1.4.10
@@ -1602,26 +1571,15 @@ snapshots:
     dependencies:
       '@codemirror/streamparser': 6.0.0
 
-  '@codemirror/state@6.7.2':
-    dependencies:
-      '@marijn/find-cluster-break': 1.0.4
-
   '@codemirror/state@6.7.6':
     dependencies:
       '@marijn/find-cluster-break': 1.0.4
 
   '@codemirror/streamparser@6.0.0': {}
 
-  '@codemirror/view@6.43.10':
-    dependencies:
-      '@codemirror/state': 6.7.2
-      crelt: 1.0.7
-      style-mod: 4.1.3
-      w3c-keyname: 2.2.8
-
   '@codemirror/view@6.43.15':
     dependencies:
-      '@codemirror/state': 6.7.2
+      '@codemirror/state': 6.7.6
       crelt: 1.0.7
       style-mod: 4.1.3
       w3c-keyname: 2.2.8
@@ -2063,15 +2021,15 @@ snapshots:
 
   ccount@2.0.1: {}
 
-  cfasim-ui@0.17.3(vue@3.5.45(typescript@5.9.3)):
+  cfasim-ui@0.17.7(vue@3.5.45(typescript@5.9.3)):
     dependencies:
-      '@cfasim-ui/charts': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/components': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/pyodide': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/server': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/shared': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/theme': 0.17.3(vue@3.5.45(typescript@5.9.3))
-      '@cfasim-ui/wasm': 0.17.3(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/charts': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/components': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/pyodide': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/server': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/shared': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/theme': 0.17.7(vue@3.5.45(typescript@5.9.3))
+      '@cfasim-ui/wasm': 0.17.7(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
     transitivePeerDependencies:
       - '@vue/composition-api'

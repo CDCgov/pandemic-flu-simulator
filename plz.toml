@@ -18,6 +18,13 @@ description = "Generate the review DOCX from the default vaccination scenario"
 run = "node scripts/review-doc.mjs"
 env = "pnpm"
 
+# Save the scenario comparison figure (the app's #scenario-figure view).
+# Needs `pnpm exec playwright install chromium` once.
+[tasks.scenario-figure]
+description = "Save the scenario comparison figure as an SVG"
+run = "node scripts/scenario-figure.mjs"
+env = "pnpm"
+
 [taskgroup.docs]
 extends = { env = "pnpm" }
 

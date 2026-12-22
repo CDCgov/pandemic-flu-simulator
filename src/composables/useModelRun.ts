@@ -4,12 +4,37 @@ import {
   useParams,
   type ModelOutputExport,
   type ModelParameters,
+  type Parameters,
 } from "./useParams";
 
 export interface ModelRun {
   results: Ref<ModelOutputExport | null>;
   running: Ref<boolean>;
   error: Ref<string | null>;
+}
+
+function initialInfections(population: number, perMillion: number): number {
+  return population * (perMillion / 1_000_000);
+}
+
+/** One run of the model for a plain (non-reactive) parameter set. */
+export async function runModel(
+  parameters: Parameters,
+): Promise<ModelOutputExport> {
+  const mod = await loadWasm();
+  const { initial_infections_per_million, ...modelFields } = parameters;
+  const model = new mod.SEIRModelUnified({
+    ...modelFields,
+    initial_infections: initialInfections(
+      modelFields.population,
+      initial_infections_per_million,
+    ),
+  });
+  try {
+    return model.run();
+  } finally {
+    model.free();
+  }
 }
 
 // Minimum ms between model runs during a drag. At 60Hz (rAF) the JS heap
@@ -73,8 +98,10 @@ export function useModelRun(): ModelRun {
       const mod = await loadWasm();
       const { initial_infections_per_million, ...modelFields } = params;
       paramsBuf = deepAssign(paramsBuf, modelFields) as ModelParameters;
-      paramsBuf.initial_infections =
-        modelFields.population * (initial_infections_per_million / 1_000_000);
+      paramsBuf.initial_infections = initialInfections(
+        modelFields.population,
+        initial_infections_per_million,
+      );
       const model = new mod.SEIRModelUnified(paramsBuf);
       try {
         // markRaw: belt-and-suspenders; guarantees the object is never
