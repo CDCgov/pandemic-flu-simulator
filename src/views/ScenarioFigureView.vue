@@ -55,14 +55,14 @@ interface Figure {
 }
 
 const VACCINE_WINDOW: WindowStyle = {
-  label: "Vaccination active",
+  label: "Vaccination",
   fillColor: "#0057b7",
   lineColor: "#0057b7",
   opacity: 0.18,
 };
 // The line is darker than the fill, which is too light for a line on white.
 const COMMUNITY_WINDOW: WindowStyle = {
-  label: "Social contact changed",
+  label: "Changes in social contact",
   fillColor: "#f59e0b",
   lineColor: "#b45309",
   opacity: 0.15,
@@ -78,12 +78,12 @@ const SCENARIOS: Scenario[] = [
   { title: "Vaccination only", interventions: ["vaccine"] },
   { title: "Social contact only", interventions: ["community"] },
   {
-    title: "Antivirals only",
+    title: "Antiviral treatment",
     // Why this panel has no shaded window.
     subtitle: "Antivirals are available for the whole period",
     interventions: ["antivirals"],
   },
-  { title: "All three", interventions: ["vaccine", "community", "antivirals"] },
+  { title: "All three interventions", interventions: ["vaccine", "community", "antivirals"] },
 ];
 
 const figure = shallowRef<Figure | null>(null);
@@ -201,34 +201,14 @@ function figureTitle(scale: Scale): string {
   <main class="scenario-figure">
     <p v-if="error" role="alert">Error: {{ error }}</p>
     <p v-else-if="!figure">Running model…</p>
-    <ChartFacets
-      v-else
-      :facets="figure.panels"
-      :columns="1"
-      :title="figureTitle(figure.scale)"
-      :title-style="TITLE_STYLE"
-      :legend-gap="LEGEND_GAP"
-      filename="scenario-figure"
-    >
+    <ChartFacets v-else :facets="figure.panels" :columns="1" :title="figureTitle(figure.scale)"
+      :title-style="TITLE_STYLE" :legend-gap="LEGEND_GAP" filename="scenario-figure">
       <template #default="{ facet, index }">
-        <LineChart
-          :title="facet.title"
-          :subtitle="facet.subtitle"
-          :series="facet.series"
-          :area-sections="facet.areaSections"
-          :x-label="
-            index === figure.panels.length - 1 ? 'Simulation day' : undefined
-          "
-          :x-min="0"
-          :x-ticks="100"
-          :y-min="0"
-          :y-tick-format="scaledTickFormat(figure.scale.divisor)"
-          :y-grid="Y_GRID_STYLE"
-          y-tick-label-position="above"
-          :tick-label-style="TICK_LABEL_STYLE"
-          :legend-style="LEGEND_STYLE"
-          :height="170"
-        />
+        <LineChart :title="facet.title" :subtitle="facet.subtitle" :series="facet.series"
+          :area-sections="facet.areaSections" :x-label="index === figure.panels.length - 1 ? 'Simulation day' : undefined
+            " :x-min="0" :x-ticks="100" :y-min="0" :y-tick-format="scaledTickFormat(figure.scale.divisor)"
+          :y-grid="Y_GRID_STYLE" y-tick-label-position="above" :tick-label-style="TICK_LABEL_STYLE"
+          :legend-style="LEGEND_STYLE" :height="170" />
       </template>
     </ChartFacets>
   </main>
