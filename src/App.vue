@@ -13,6 +13,7 @@ import AntiviralsSection from "./sections/AntiviralsSection.vue";
 import CommunitySection from "./sections/CommunitySection.vue";
 import DownloadReportButton from "./components/DownloadReportButton.vue";
 import ResultsView, { RESULTS_TABS, type ResultsTab } from "./views/ResultsView.vue";
+import ShowcaseView from "./views/ShowcaseView.vue";
 
 // Lazy: the rendered docs are a sizeable chunk only the docs tab needs.
 const ModelDocsView = defineAsyncComponent(
@@ -30,7 +31,7 @@ function handleReset() {
 const tabs: { value: ResultsTab; label: string }[] = RESULTS_TABS.map(
   (value) => ({ value, label: UI_TEXT.tabs[value] }),
 );
-const { tab, section, selectTab, selectSection } = useHashRoute();
+const { tab, section, showcase, selectTab, selectSection } = useHashRoute();
 const aboutOpen = ref(false);
 const sidebarFooter = ref<HTMLElement | null>(null);
 
@@ -52,7 +53,8 @@ function handleTabChange(value: string | undefined) {
 </script>
 
 <template>
-  <SidebarLayout :tab="tab" :tabs="tabs" :max-width="1600" @update:tab="handleTabChange">
+  <ShowcaseView v-if="showcase" />
+  <SidebarLayout v-else :tab="tab" :tabs="tabs" :max-width="1600" @update:tab="handleTabChange">
     <template #sidebar-header-start>
       <FileMenu v-if="ready" @error="importError = $event" />
     </template>

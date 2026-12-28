@@ -14,6 +14,8 @@ const props = defineProps<{
   presets: Preset[];
   hint: string;
   startOpen?: boolean;
+  label?: string;
+  showAdvanced?: boolean;
 }>();
 
 const { params } = useParams();
@@ -48,12 +50,12 @@ watch(matching, (preset) => {
   <div class="preset-group">
     <SelectBox
       v-model="selected"
-      label="Preset"
+      :label="props.label ?? 'Preset'"
       :hint="hint"
       placeholder="Custom"
       :options="options"
     />
-    <Expander v-model:open="advancedOpen" label="Advanced settings">
+    <Expander v-if="props.showAdvanced !== false" v-model:open="advancedOpen" label="Advanced settings">
       <slot />
     </Expander>
   </div>

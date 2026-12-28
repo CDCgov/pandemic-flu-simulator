@@ -7,12 +7,15 @@ import PresetGroup from "../components/PresetGroup.vue";
 import UI_TEXT from "../config/ui-text.json";
 
 const { params } = useParams();
+const props = defineProps<{ compact?: boolean }>();
 </script>
 
 <template>
   <PresetGroup
     :presets="VIRAL_PRESETS"
-    :hint="UI_TEXT.sidebar.groups.viral.preset_hint"
+    :hint="props.compact ? '' : UI_TEXT.sidebar.groups.viral.preset_hint"
+    :label="props.compact ? 'Transmission and severity' : undefined"
+    :show-advanced="!props.compact"
   >
     <ParamField path="r0" v-model="params.r0" />
     <ParamField path="latent_period" v-model="params.latent_period" />

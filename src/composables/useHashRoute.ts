@@ -2,6 +2,7 @@ import { onMounted, onUnmounted, ref } from "vue";
 import { RESULTS_TABS, type ResultsTab } from "../views/ResultsView.vue";
 
 const DEFAULT_TAB: ResultsTab = "charts";
+const SHOWCASE_HASH = "showcase";
 // The tab whose content has linkable sections (the docs/model.md headings).
 const SECTION_TAB: ResultsTab = "model";
 
@@ -16,6 +17,7 @@ export interface HashRoute {
 export function parseHash(hash: string): HashRoute {
   const id = hash.replace(/^#/, "");
   if (id === "") return { tab: DEFAULT_TAB, section: null };
+  if (id === SHOWCASE_HASH) return { tab: DEFAULT_TAB, section: null };
   const tab = RESULTS_TABS.find((name) => name === id);
   if (tab) return { tab, section: null };
   return { tab: SECTION_TAB, section: id };
@@ -37,8 +39,10 @@ export function useHashRoute() {
   const initial = parseHash(window.location.hash);
   const tab = ref<ResultsTab>(initial.tab);
   const section = ref<string | null>(initial.section);
+  const showcase = ref(window.location.hash === `#${SHOWCASE_HASH}`);
 
   function navigate(route: HashRoute) {
+    showcase.value = false;
     tab.value = route.tab;
     section.value = route.section;
     const url =
@@ -51,6 +55,7 @@ export function useHashRoute() {
   // differ in their query string.
   function syncFromLocation() {
     const route = parseHash(window.location.hash);
+    showcase.value = window.location.hash === `#${SHOWCASE_HASH}`;
     tab.value = route.tab;
     section.value = route.section;
   }
@@ -67,6 +72,7 @@ export function useHashRoute() {
   return {
     tab,
     section,
+    showcase,
     selectTab: (next: ResultsTab) => navigate({ tab: next, section: null }),
     selectSection: (id: string) => navigate({ tab: SECTION_TAB, section: id }),
   };
