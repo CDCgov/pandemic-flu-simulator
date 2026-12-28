@@ -31,7 +31,6 @@ type Intervention = "vaccine" | "community" | "antivirals";
 
 interface Scenario {
   title: string;
-  subtitle?: string;
   interventions: Intervention[];
 }
 
@@ -78,12 +77,13 @@ const SCENARIOS: Scenario[] = [
   { title: "Vaccination only", interventions: ["vaccine"] },
   { title: "Social contact only", interventions: ["community"] },
   {
-    title: "Antiviral treatment",
-    // Why this panel has no shaded window.
-    subtitle: "Antivirals are available for the whole period",
+    title: "Antiviral treatment only",
     interventions: ["antivirals"],
   },
-  { title: "All three interventions", interventions: ["vaccine", "community", "antivirals"] },
+  {
+    title: "All three interventions",
+    interventions: ["vaccine", "community", "antivirals"],
+  },
 ];
 
 const figure = shallowRef<Figure | null>(null);
@@ -112,6 +112,24 @@ function windowSection(
       lineColor: style.lineColor,
       strokeWidth: MITIGATED_STROKE_WIDTH,
       label: `${style.label} (days ${formatDayRange(window)})`,
+      legend: "inline",
+    },
+  ];
+}
+
+// Antivirals have no shaded window, but their label belongs in the same
+// inline legend row as the two time-limited interventions. The transparent
+// section contributes only that label and does not add visible chart marks.
+function antiviralSection(days: number[]): AreaSection[] {
+  return [
+    {
+      startX: days[0],
+      endX: days[days.length - 1],
+      color: "#1f2937",
+      opacity: 0,
+      strokeWidth: 0,
+      barOpacity: 0,
+      label: "Antiviral treatment (all days)",
       legend: "inline",
     },
   ];
@@ -166,6 +184,7 @@ async function buildPanel(
         COMMUNITY_WINDOW,
         enabled("community") ? communityWindow(parameters) : null,
       ),
+      ...(enabled("antivirals") ? antiviralSection(days) : []),
     ],
   };
 }
@@ -204,9 +223,8 @@ function figureTitle(scale: Scale): string {
     <ChartFacets v-else :facets="figure.panels" :columns="1" :title="figureTitle(figure.scale)"
       :title-style="TITLE_STYLE" :legend-gap="LEGEND_GAP" filename="scenario-figure">
       <template #default="{ facet, index }">
-        <LineChart :title="facet.title" :subtitle="facet.subtitle" :series="facet.series"
-          :area-sections="facet.areaSections" :x-label="index === figure.panels.length - 1 ? 'Simulation day' : undefined
-            " :x-min="0" :x-ticks="100" :y-min="0" :y-tick-format="scaledTickFormat(figure.scale.divisor)"
+        <LineChart :title="facet.title" :series="facet.series" :area-sections="facet.areaSections" :x-label="index === figure.panels.length - 1 ? 'Simulation day' : undefined
+          " :x-min="0" :x-ticks="100" :y-min="0" :y-tick-format="scaledTickFormat(figure.scale.divisor)"
           :y-grid="Y_GRID_STYLE" y-tick-label-position="above" :tick-label-style="TICK_LABEL_STYLE"
           :legend-style="LEGEND_STYLE" :height="170" />
       </template>
