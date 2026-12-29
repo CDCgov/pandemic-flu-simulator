@@ -12,6 +12,8 @@ Removed individuals cannot be re-infected.
 
 Individuals belong to one of two age groups, adults or children.
 
+Geography and social groups (beyond age groups) are not considered in this model.
+
 ### Health outcomes
 
 Some infections are "symptomatic," where the symptomatic severity is sufficient to qualify the infection as a case and qualify the infected person for antiviral treatment.
@@ -36,14 +38,15 @@ After vaccine administration, protection is delayed.
 If that person is infected during that delay, they never have any protection from vaccination.
 If they complete that delay before being infected, they have (partial) protection against infection.
 If they are then infected, they have a reduction in the probability that their infection will progress to symptomatic infection.
+Protection from vaccination does not wane.
 
-Vaccines are assumed to provide no *additional* protection against hospitalization or death; vaccinated people are less likely to be hospitalized or die because they are less likely to progress to symptomatic infection, but the probability of hospitalization or death given symptomatic infection is assumed the same among vaccinated and unvaccinated individuals.
+Vaccines are assumed to provide no *additional* protection against hospitalization or death; vaccinated people are less likely to be hospitalized or die because they are less likely to progress to symptomatic infection, but the model assumes that the probability of hospitalization or death given symptomatic infection is the same among vaccinated and unvaccinated individuals.
 
-If the vaccine is two-dose, then upon completing the second dose-to-protection delay, if they have not been infected, a person's protection increases.
+For a two-dose vaccine, if a person has not been infected before completing the second dose-to-protection delay, then their protection increases from the one-dose protection to the two-dose protection.
 
 #### Antivirals
 
-Antivirals have two effects: they can prevent onward transmission and can prevent progression to more severe disease.
+Antivirals have two effects: they can prevent onward transmission, and they can prevent progression to more severe disease.
 In the model, people with symptomatic infections can receive outpatient antivirals, and hospitalized people can receive inpatient antivirals.
 
 Outpatient antivirals prevent transmission with effectiveness $\mathrm{AVE}_I$.
@@ -112,14 +115,14 @@ There are other compartments that reflect real epidemiological processes but do 
 - $\mathbf{C}$: relative contact rate matrix, in the absence of any changes in social contact.
   The effective contact rate between age groups $i$ and $j$ is $\beta c_{ij}$ (i.e., each person in group $j$ would cause $\beta c_{ij}$ infections in group $i$ per unit time if all members of $i$ were fully susceptible).
 
-The unnormalized relative rates are fixed at ([Litvinova et al. (2025)](https://doi.org/10.1101/2025.11.20.25340662)):
+The unnormalized relative rates are fixed at ([Litvinova et al. 2025](https://doi.org/10.1101/2025.11.20.25340662)):
 
 - child to child: 5.0
 - child to adult: 4.0
 - adult to child: 1.0
 - adult to adult: 5.0
 
-The matrix is normalized so that the dominant eigenvalue of $\mathbf{C}$ is 1, thus ensuring that the population-wide average effective contact rate is $\beta$.
+The matrix is normalized so that the population-wide average effective contact rate is $\beta$ (i.e., so that the dominant eigenvalue of $\mathbf{C}$ is 1).
 
 #### Times & delays
 
