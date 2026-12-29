@@ -11,11 +11,11 @@
     "groups": {
       "population": {
         "heading": "Population",
-        "preset_hint": "Sets the population size. The vaccine doses available and administration rate scale with it unless you have changed them. Enter a different size under Advanced settings to use a custom population."
+        "preset_hint": "Sets the population size. The vaccine doses available and administration rate scale with it unless you have changed them. Enter a different size under Advanced Settings to use a custom population."
       },
       "viral": {
         "heading": "Transmission and severity",
-        "preset_hint": "Sets the transmission and severity assumptions to values resembling a past influenza pandemic. Each value can be adjusted under Advanced settings, which switches the preset to Custom."
+        "preset_hint": "Sets the transmission and severity assumptions to values resembling a past influenza pandemic. Each value can be adjusted under Advanced Settings, which switches the preset to Custom."
       },
       "interventions": {
         "heading": "Interventions",
